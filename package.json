@@ -1,0 +1,13 @@
+{
+  "name": "site-barbearia-monarca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site profissional de barbearia com agenda automatizada e backend pronto para PostgreSQL na VertraCloud.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check script.js && node --check admin.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

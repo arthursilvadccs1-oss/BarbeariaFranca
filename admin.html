@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin | BARBEARIA FRANÇA</title>
+  <meta
+    name="description"
+    content="Painel administrativo da BARBEARIA FRANÇA para visualizar, editar, cancelar e reativar agendamentos."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin.js"></script>
+</head>
+<body class="admin-body">
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="BARBEARIA FRANÇA">
+          <span class="brand-mark">F</span>
+          <span class="brand-text">
+            <strong>FRANÇA</strong>
+            <small>Barbearia</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Principal">
+          <a href="/">Site principal</a>
+          <a href="/#agendamento">Novo agendamento</a>
+          <a href="/admin">Painel admin</a>
+        </nav>
+
+        <button class="btn btn-secondary admin-logout" id="logoutButton" type="button" hidden>Sair do painel</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-hero">
+        <div class="container admin-hero-grid">
+          <div class="admin-hero-copy reveal">
+            <p class="eyebrow">Gestao administrativa</p>
+            <h1>Painel de agendamentos com controle total da agenda.</h1>
+            <p class="hero-text">
+              Veja tudo em um unico lugar: login protegido, filtro por data e busca,
+              edicao completa da reserva e cancelamento sem perder historico.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#dashboardSection">Abrir dashboard</a>
+              <a class="btn btn-secondary" href="/">Voltar ao site</a>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal">
+            <div class="hero-panel-top">
+              <p class="panel-kicker">Visao operacional</p>
+              <h2>Controle centralizado para varios celulares e computadores.</h2>
+            </div>
+
+            <div class="hero-schedule-card">
+              <div class="schedule-heading">
+                <span>Status do servidor</span>
+                <strong id="adminServerStatus">Verificando conexao</strong>
+              </div>
+
+              <div class="schedule-window">
+                <div>
+                  <small>Banco central</small>
+                  <strong id="adminDatabasePath">Aguardando resposta</strong>
+                </div>
+                <div>
+                  <small>Senha administrativa</small>
+                  <strong id="adminPasswordHint">Configurada pelo servidor</strong>
+                </div>
+              </div>
+
+              <div class="admin-hero-note" id="adminHealthNote">
+                Assim que o servidor estiver online, o painel consegue listar e atualizar a agenda em tempo real.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="dashboardSection">
+        <div class="container admin-layout">
+          <aside class="admin-auth-panel reveal" id="loginPanel">
+            <p class="card-kicker">Login protegido</p>
+            <h2>Acesso administrativo</h2>
+            <p>
+              Entre com a senha do painel para visualizar, editar, cancelar e reativar
+              qualquer agendamento salvo no banco.
+            </p>
+
+            <form class="admin-login-form" id="loginForm">
+              <label class="field">
+                <span>Senha admin</span>
+                <input
+                  type="password"
+                  id="adminPassword"
+                  name="adminPassword"
+                  placeholder="Digite a senha do painel"
+                  required
+                >
+              </label>
+
+              <button class="btn btn-primary admin-login-submit" id="loginButton" type="submit">Entrar no painel</button>
+            </form>
+
+            <div class="admin-inline-feedback" id="loginFeedback">
+              Use a senha configurada no servidor para abrir a agenda administrativa.
+            </div>
+          </aside>
+
+          <section class="admin-dashboard reveal" id="dashboard" hidden>
+            <div class="section-heading admin-dashboard-heading">
+              <p class="eyebrow">Dashboard da agenda</p>
+              <h2>Veja tudo, filtre rapido e gerencie reservas sem atrito.</h2>
+              <p id="dashboardFeedback">
+                O painel mostra agendamentos ativos e cancelados. Edicoes e alteracoes de status
+                sao gravadas diretamente no banco central.
+              </p>
+            </div>
+
+            <div class="admin-stats-grid">
+              <article class="metric-card admin-metric-card">
+                <strong id="metricUpcoming">0</strong>
+                <span>Agendamentos futuros ativos</span>
+              </article>
+              <article class="metric-card admin-metric-card">
+                <strong id="metricToday">0</strong>
+                <span>Reservas ativas para hoje</span>
+              </article>
+              <article class="metric-card admin-metric-card">
+                <strong id="metricCancelled">0</strong>
+                <span>Reservas canceladas</span>
+              </article>
+              <article class="metric-card admin-metric-card">
+                <strong id="metricNext">--</strong>
+                <span>Proximo horario confirmado</span>
+              </article>
+            </div>
+
+            <form class="booking-form admin-filters-card" id="filtersForm">
+              <div class="picker-header">
+                <div>
+                  <span class="picker-label">Filtros</span>
+                  <strong>Refine a leitura da agenda</strong>
+                </div>
+                <p>Filtre por status, data ou termo de busca e atualize o painel em segundos.</p>
+              </div>
+
+              <div class="form-grid admin-filters-grid">
+                <label class="field">
+                  <span>Status</span>
+                  <select id="filterStatus" name="filterStatus">
+                    <option value="all">Todos</option>
+                    <option value="active">Ativos</option>
+                    <option value="cancelled">Cancelados</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Barbeiro</span>
+                  <select id="filterBarber" name="filterBarber">
+                    <option value="Lucas França" selected>Lucas França</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Data</span>
+                  <input type="date" id="filterDate" name="filterDate">
+                </label>
+
+                <label class="field">
+                  <span>Busca</span>
+                  <input
+                    type="text"
+                    id="filterSearch"
+                    name="filterSearch"
+                    placeholder="Cliente, telefone ou servico"
+                  >
+                </label>
+              </div>
+
+              <div class="admin-filter-actions">
+                <button class="btn btn-primary" type="submit">Atualizar lista</button>
+                <button class="btn btn-secondary" id="clearFiltersButton" type="button">Limpar filtros</button>
+              </div>
+            </form>
+
+            <div class="sidebar-card admin-table-card">
+              <div class="picker-header">
+                <div>
+                  <span class="picker-label">Agenda completa</span>
+                  <strong id="tableTitle">Carregando reservas</strong>
+                </div>
+                <p id="tableMeta">O painel mostra todos os registros retornados pelo banco.</p>
+              </div>
+
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Contato</th>
+                      <th>Servico</th>
+                      <th>Profissional</th>
+                      <th>Data e horario</th>
+                      <th>Status</th>
+                      <th>Acoes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookingsTableBody">
+                    <tr>
+                      <td colspan="7">Carregando agendamentos...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-modal" id="editModal" hidden>
+    <div class="admin-modal-backdrop" id="editModalBackdrop"></div>
+    <div class="admin-modal-card">
+      <div class="picker-header admin-modal-header">
+        <div>
+          <span class="picker-label">Edicao da reserva</span>
+          <strong>Atualize os dados do agendamento</strong>
+        </div>
+        <button class="btn btn-secondary admin-modal-close" id="closeEditModal" type="button">Fechar</button>
+      </div>
+
+      <form class="admin-edit-form" id="editBookingForm">
+        <div class="form-grid">
+          <label class="field">
+            <span>Nome completo</span>
+            <input type="text" id="editClientName" name="editClientName" required>
+          </label>
+
+          <label class="field">
+            <span>WhatsApp</span>
+            <input type="tel" id="editClientPhone" name="editClientPhone" required>
+          </label>
+
+          <label class="field">
+            <span>Servico</span>
+            <select id="editService" name="editService" required>
+              <option value="Corte Masculino Clássico">Corte Masculino Clássico</option>
+              <option value="Barba Premium com Toalha Quente">Barba Premium com Toalha Quente</option>
+              <option value="Combo Essencial Masculino [Corte + Barba Express]">Combo Essencial Masculino [Corte + Barba Express]</option>
+              <option value="Combo Executivo Completo [Corte + Barba Premium + Lavagem + Finalização + Pezinho]">Combo Executivo Completo [Corte + Barba Premium + Lavagem + Finalização + Pezinho]</option>
+              <option value="Sobrancelha Masculina + Pezinho [Acabamento]">Sobrancelha Masculina + Pezinho [Acabamento]</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Profissional</span>
+            <select id="editBarber" name="editBarber" required>
+              <option value="Lucas França">Lucas França</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Data</span>
+            <input type="date" id="editDate" name="editDate" required>
+          </label>
+
+          <label class="field">
+            <span>Horario</span>
+            <select id="editSlot" name="editSlot" required></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Observacoes</span>
+          <textarea id="editNotes" name="editNotes" rows="4" placeholder="Observacoes internas ou preferencias do cliente."></textarea>
+        </label>
+
+        <div class="admin-modal-actions">
+          <button class="btn btn-primary" id="saveEditButton" type="submit">Salvar alteracoes</button>
+          <button class="btn btn-secondary" id="cancelStatusButton" type="button">Cancelar agendamento</button>
+        </div>
+
+        <div class="admin-inline-feedback" id="editFeedback">
+          Ajuste os dados e salve para atualizar o banco imediatamente.
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

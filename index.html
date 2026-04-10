@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BARBEARIA FRANÇA | Barbearia premium com agendamento inteligente</title>
+  <meta
+    name="description"
+    content="Barbearia premium com atendimento de segunda a sábado, agendamento inteligente em blocos de 30 minutos e experiência profissional do primeiro clique ao último detalhe."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="BARBEARIA FRANÇA">
+          <span class="brand-mark">F</span>
+          <span class="brand-text">
+            <strong>FRANÇA</strong>
+            <small>Barbearia</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#agendamento">Agendamento</a>
+        </nav>
+
+        <a class="btn btn-primary btn-header" href="#agendamento">Reservar horário</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Barbearia premium em alto padrão</p>
+            <h1>Precisão no corte, presença no visual e agenda sem atrito.</h1>
+            <p class="hero-text">
+              Um site pensado para transmitir confiança desde o primeiro acesso:
+              design sofisticado, atendimento organizado e agendamento automatizado
+              com horários reais, claros e profissionais.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#agendamento">Agendar agora</a>
+              <a class="btn btn-secondary" href="#servicos">Conhecer serviços</a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Diferenciais da barbearia">
+              <article class="metric-card">
+                <strong>07h às 18h</strong>
+                <span>Atendimento de segunda a sábado</span>
+              </article>
+              <article class="metric-card">
+                <strong>30 min</strong>
+                <span>Blocos otimizados por horário</span>
+              </article>
+              <article class="metric-card">
+                <strong>Pausa técnica</strong>
+                <span>Intervalo de almoço das 11:30 às 12:30</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal">
+            <div class="hero-panel-top">
+              <p class="panel-kicker">Painel premium de atendimento</p>
+              <h2>Organização, estética e pontualidade no mesmo fluxo.</h2>
+            </div>
+
+            <div class="hero-schedule-card">
+              <div class="schedule-heading">
+                <span>Agenda inteligente</span>
+                <strong id="heroNextLabel">Carregando próximos horários</strong>
+              </div>
+
+              <div class="schedule-window">
+                <div>
+                  <small>Horário comercial</small>
+                  <strong>Seg a sáb • 07:00 - 18:00</strong>
+                </div>
+                <div>
+                  <small>Intervalo do almoço</small>
+                  <strong>11:30 - 12:30</strong>
+                </div>
+              </div>
+
+              <ul class="hero-slot-list" id="heroSlotList" aria-label="Amostra de horários">
+                <li>07:00</li>
+                <li>07:30</li>
+                <li>08:00</li>
+                <li>08:30</li>
+                <li>12:30</li>
+                <li>13:00</li>
+              </ul>
+            </div>
+
+            <div class="hero-note">
+              <span class="note-dot"></span>
+              Horários indisponíveis, domingos, pausa de almoço e agendamentos já feitos
+              são bloqueados automaticamente.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="servicos">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Serviços pensados para performance</p>
+            <h2>Acabamento de alto nível para quem valoriza presença.</h2>
+            <p>
+              Cada atendimento ocupa uma janela padrão de 30 minutos, mantendo a agenda
+              organizada e a experiência fluida do início ao fim.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card reveal">
+              <span class="service-tag">Tradicao da casa</span>
+              <h3>Corte Masculino Clássico</h3>
+              <p>
+                Corte alinhado com acabamento preciso, laterais bem definidas e finalizacao
+                elegante para manter o visual limpo e profissional.
+              </p>
+              <strong>R$ 50,00</strong>
+            </article>
+
+            <article class="service-card reveal">
+              <span class="service-tag">Ritual premium</span>
+              <h3>Barba Premium com Toalha Quente</h3>
+              <p>
+                Toalha quente, desenho refinado e contornos marcados para uma barba limpa
+                e bem apresentada.
+              </p>
+              <strong>R$ 50,00</strong>
+            </article>
+
+            <article class="service-card reveal">
+              <span class="service-tag">Agilidade com padrão</span>
+              <h3>Combo Essencial Masculino</h3>
+              <p>
+                Corte + barba express em uma sessao objetiva para quem quer sair alinhado
+                com agilidade e padrao profissional.
+              </p>
+              <strong>R$ 75,00</strong>
+            </article>
+
+            <article class="service-card reveal">
+              <span class="service-tag">Experiencia completa</span>
+              <h3>Combo Executivo Completo</h3>
+              <p>
+                Corte + barba premium + lavagem + finalizacao + pezinho para uma experiencia
+                completa de alto nivel do inicio ao fim.
+              </p>
+              <strong>R$ 90,00</strong>
+            </article>
+
+            <article class="service-card reveal">
+              <span class="service-tag">Acabamento fino</span>
+              <h3>Sobrancelha Masculina + Pezinho</h3>
+              <p>
+                Acabamento preciso para reforcar o visual, destacar a expressao e manter
+                o corte com presenca e definicao por mais tempo.
+              </p>
+              <strong>R$ 40,00</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section experience-section" id="experiencia">
+        <div class="container experience-grid">
+          <div class="experience-copy reveal">
+            <p class="eyebrow">Experiência completa</p>
+            <h2>Um ambiente criado para elevar a percepção da sua marca.</h2>
+            <p>
+              O projeto combina presença visual forte com uma experiência de uso simples.
+              O cliente entende os horários disponíveis rapidamente, escolhe o profissional
+              e confirma o agendamento com clareza.
+            </p>
+
+            <div class="feature-list">
+              <article class="feature-item">
+                <h3>Fluxo claro</h3>
+                <p>Seleção de data, profissional, serviço e horário em uma única jornada.</p>
+              </article>
+              <article class="feature-item">
+                <h3>Controle automático</h3>
+                <p>Domingos, pausa de almoço e horários passados ficam indisponíveis.</p>
+              </article>
+              <article class="feature-item">
+                <h3>Visual premium</h3>
+                <p>Paleta elegante, tipografia marcante e layout pensado para conversão.</p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="experience-card reveal">
+            <p class="card-kicker">Rotina operacional</p>
+            <h3>Regras da agenda</h3>
+
+            <div class="rules-list">
+              <div class="rule-item">
+                <span>Atendimento</span>
+                <strong>Segunda a sábado</strong>
+              </div>
+              <div class="rule-item">
+                <span>Primeiro horário</span>
+                <strong>07:00</strong>
+              </div>
+              <div class="rule-item">
+                <span>Último bloco</span>
+                <strong>17:30</strong>
+              </div>
+              <div class="rule-item">
+                <span>Intervalo</span>
+                <strong>11:30 às 12:30</strong>
+              </div>
+            </div>
+
+            <div class="experience-stamp">
+              <small>Disponibilidade calculada em tempo real</small>
+              <strong id="experienceNextSlot">Buscando próxima janela</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section booking-section" id="agendamento">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Reserva online</p>
+            <h2>Agende o seu horário com uma agenda inteligente.</h2>
+            <p>
+              Escolha a data, veja os horários disponíveis e confirme em segundos.
+              A agenda respeita automaticamente o funcionamento da barbearia.
+            </p>
+          </div>
+
+          <div class="booking-layout">
+            <form class="booking-form reveal" id="bookingForm">
+              <div class="form-grid">
+                <label class="field">
+                  <span>Nome completo</span>
+                  <input type="text" id="clientName" name="clientName" placeholder="Seu nome" required>
+                </label>
+
+                <label class="field">
+                  <span>WhatsApp</span>
+                  <input type="tel" id="clientPhone" name="clientPhone" placeholder="(11) 99999-9999" required>
+                </label>
+
+                <label class="field">
+                  <span>Serviço</span>
+                  <select id="serviceSelect" name="serviceSelect" required>
+                    <option value="" selected disabled>Selecione o serviço</option>
+                    <option value="Corte Masculino Clássico">Corte Masculino Clássico • R$ 50,00</option>
+                    <option value="Barba Premium com Toalha Quente">Barba Premium com Toalha Quente • R$ 50,00</option>
+                    <option value="Combo Essencial Masculino [Corte + Barba Express]">Combo Essencial Masculino [Corte + Barba Express] • R$ 75,00</option>
+                    <option value="Combo Executivo Completo [Corte + Barba Premium + Lavagem + Finalização + Pezinho]">Combo Executivo Completo [Corte + Barba Premium + Lavagem + Finalização + Pezinho] • R$ 90,00</option>
+                    <option value="Sobrancelha Masculina + Pezinho [Acabamento]">Sobrancelha Masculina + Pezinho [Acabamento] • R$ 40,00</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Profissional</span>
+                  <select id="barberSelect" name="barberSelect" required>
+                    <option value="Lucas França" selected>Lucas França</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="schedule-picker">
+                <div class="picker-header">
+                  <div>
+                    <span class="picker-label">Datas sugeridas</span>
+                    <strong>Próximos dias disponíveis</strong>
+                  </div>
+                  <p id="dateFeedback">Selecione um dia útil para ver os horários.</p>
+                </div>
+
+                <div class="quick-days" id="quickDays" aria-label="Próximos dias disponíveis"></div>
+
+                <label class="field">
+                  <span>Ou escolha outra data</span>
+                  <input type="date" id="bookingDate" name="bookingDate" required>
+                </label>
+              </div>
+
+              <div class="slots-panel">
+                <div class="picker-header">
+                  <div>
+                    <span class="picker-label">Horários</span>
+                    <strong id="slotsTitle">Selecione uma data</strong>
+                  </div>
+                  <p id="availabilityMeta">Os horários livres aparecerão aqui.</p>
+                </div>
+
+                <div class="time-slots" id="timeSlots" aria-live="polite"></div>
+              </div>
+
+              <label class="field">
+                <span>Observações</span>
+                <textarea
+                  id="bookingNotes"
+                  name="bookingNotes"
+                  rows="4"
+                  placeholder="Preferência de acabamento, referência de corte ou observações rápidas."
+                ></textarea>
+              </label>
+
+              <button class="btn btn-primary btn-submit" type="submit">Confirmar agendamento</button>
+
+              <div class="success-card" id="successCard" hidden>
+                <p class="success-kicker">Agendamento confirmado</p>
+                <h3>Seu horário foi reservado com sucesso.</h3>
+                <p id="successMessage"></p>
+                <a
+                  class="btn btn-secondary success-whatsapp"
+                  id="whatsAppLink"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Enviar confirmação no WhatsApp
+                </a>
+              </div>
+            </form>
+
+            <aside class="booking-sidebar reveal">
+              <article class="sidebar-card highlight-card">
+                <p class="card-kicker">Resumo da reserva</p>
+                <h3>Confirmação antes do envio</h3>
+
+                <div class="summary-list">
+                  <div class="summary-item">
+                    <span>Data</span>
+                    <strong id="summaryDate">Aguardando seleção</strong>
+                  </div>
+                  <div class="summary-item">
+                    <span>Horário</span>
+                    <strong id="summaryTime">Escolha um horário</strong>
+                  </div>
+                  <div class="summary-item">
+                    <span>Serviço</span>
+                    <strong id="summaryService">Selecione o serviço</strong>
+                  </div>
+                  <div class="summary-item">
+                    <span>Profissional</span>
+                    <strong id="summaryBarber">Lucas França</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sidebar-card">
+                <p class="card-kicker">Leitura da agenda</p>
+                <h3>Disponibilidade do dia</h3>
+                <div class="summary-list compact">
+                  <div class="summary-item">
+                    <span>Vagas livres</span>
+                    <strong id="freeCount">--</strong>
+                  </div>
+                  <div class="summary-item">
+                    <span>Primeiro horário livre</span>
+                    <strong id="firstAvailable">--</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sidebar-card">
+                <p class="card-kicker">Próximos agendamentos</p>
+                <h3>Agenda centralizada no banco</h3>
+                <div class="booking-list" id="bookingList">
+                  <p class="empty-state">Nenhum horário reservado ainda.</p>
+                </div>
+              </article>
+
+              <article class="sidebar-card">
+                <p class="card-kicker">Banco de dados</p>
+                <h3>Agenda centralizada</h3>
+                <div class="summary-list compact">
+                  <div class="summary-item">
+                    <span>Status da conexao</span>
+                    <strong id="databaseStatus">Verificando servidor</strong>
+                  </div>
+                </div>
+                <p>
+                  Com o servidor ligado, os agendamentos ficam salvos no banco central
+                  e podem ser consultados pelo sistema inteiro.
+                </p>
+              </article>
+
+              <article class="sidebar-card">
+                <p class="card-kicker">WhatsApp da barbearia</p>
+                <h3>Recebimento automático</h3>
+                <div class="summary-list compact">
+                  <div class="summary-item">
+                    <span>Número configurado</span>
+                    <strong id="shopWhatsappDisplay">(44) 99102-8437</strong>
+                  </div>
+                </div>
+                <p>
+                  Após confirmar a reserva, o site abre uma mensagem pronta para envio
+                  ao WhatsApp da barbearia.
+                </p>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>BARBEARIA FRANÇA</strong>
+          <p>Design premium, operacao organizada e presenca forte em cada detalhe.</p>
+          <a class="footer-admin-link" href="/admin">Abrir painel admin</a>
+        </div>
+
+        <div class="footer-address">
+          <span>Endereco</span>
+          <strong>Av Londrina N°99</strong>
+        </div>
+
+        <div class="footer-hours">
+          <span>Funcionamento</span>
+          <strong>Seg a sáb • 07:00 às 18:00</strong>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
